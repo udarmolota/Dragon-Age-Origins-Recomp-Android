@@ -16,6 +16,9 @@ namespace dao::kernel
         // The German disc's ("Dragon Age: Origins (Germany)", media 57EF80D8): the same, its
         // XenonRecomp output byte for byte the Russian disc's.
         constexpr std::string_view kGermanXexSha1 = "0DCD17FE740D2114302C0359F1CC81CC49BD2B46";
+        // The French disc's ("Dragon Age: Origins (France)", media 75CBB4A7): the same again, its
+        // XenonRecomp output byte for byte the Russian disc's.
+        constexpr std::string_view kFrenchXexSha1 = "D4A4E2CED53FC281D62827086231A3EDCAF4AA8D";
         // Title Update 6's and 7's default.xexp (installer/deps.py TU6_XEXP_SHA1,
         // TU7_XEXP_SHA1).
         constexpr std::string_view kTu6XexpSha1 = "4141B608E44C4ED35EB4E24BA2C05844A2F57A54";
@@ -55,6 +58,6 @@ namespace dao::kernel
     bool IsGameXex(std::span<const uint8_t> xex)
     {
         const std::string sha1 = Sha1(xex);
-        return sha1 == kGameXexSha1 || sha1 == kRussianXexSha1 || sha1 == kGermanXexSha1;
+        return sha1 == kGameXexSha1 || sha1 == kRussianXexSha1 || sha1 == kGermanXexSha1 || sha1 == kFrenchXexSha1;
     }
 }

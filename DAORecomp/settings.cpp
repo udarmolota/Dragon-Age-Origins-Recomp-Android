@@ -156,6 +156,7 @@ namespace dao
         case Language::Spanish: return "spanish";
         case Language::Russian: return "russian";
         case Language::German: return "german";
+        case Language::French: return "french";
         default: return "english";
         }
     }
@@ -317,8 +318,9 @@ mods_warning_seen = {}
 
 [game]
 # The game's language: "english", "italian" or "spanish" (the text and menus; the voices are
-# English in each), the ones the disc has text for; "russian" on the Russian disc and "german" on
-# the German disc (their text and voices). Takes effect at the next start.
+# English in each), the ones the disc has text for; "russian" on the Russian disc, "german" on the
+# German disc and "french" on the French disc (their text and voices). Takes effect at the next
+# start.
 language = "{}"
 
 [video]
