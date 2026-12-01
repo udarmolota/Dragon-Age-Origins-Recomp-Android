@@ -77,6 +77,8 @@ namespace dao::apu
         void SDLCALL FeedDevice(void*, SDL_AudioStream* stream, int additionalAmount, int)
         {
             constexpr int kFrameBytes = int(kFrameChannelSamples * kOutputChannels * sizeof(float));
+            if (additionalAmount > 0)
+                NoteDeviceRequest(uint32_t((additionalAmount + kFrameBytes - 1) / kFrameBytes));
             float planar[kFrameSampleCount];
             float interleaved[kFrameChannelSamples * kOutputChannels];
             while (additionalAmount > 0)
