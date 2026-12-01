@@ -65,6 +65,23 @@ namespace dao::imp
         return name;
     }
 
+    // A file the game looked for under a mapped device and didn't find: logged once per path (the
+    // first kMaxMissing of them), so bug reports from different phones can be compared. Files the
+    // patches hide aren't logged; asking for a missing file is often normal (optional overrides).
+    static void LogMissing(const char* call, const std::string& guestPath)
+    {
+        constexpr size_t kMaxMissing = 300;
+        static std::mutex s_mutex;
+        static std::set<std::string> s_logged;
+        std::string key = guestPath;
+        std::transform(key.begin(), key.end(), key.begin(), [](char c) { return char(tolower(uint8_t(c))); });
+        std::lock_guard lock(s_mutex);
+        if (s_logged.size() >= kMaxMissing || !s_logged.insert(std::move(key)).second)
+            return;
+        LOGI("{}: not found '{}'{}", call, guestPath,
+            s_logged.size() == kMaxMissing ? " (the last missing file logged)" : "");
+    }
+
     static uint32_t HostAttributes(DWORD attributes)
     {
         uint32_t out = attributes & (X_FILE_ATTRIBUTE_READONLY | 0x2 | 0x4 | X_FILE_ATTRIBUTE_DIRECTORY | 0x20);
@@ -153,6 +170,7 @@ namespace dao::imp
 
         if (!exists && (disposition == Disposition::Open || disposition == Disposition::Overwrite))
         {
+            LogMissing("NtCreateFile", *guestPath);
             if (!fs::exists(hostPath->parent_path(), ec))
                 return fail(X_STATUS_OBJECT_PATH_NOT_FOUND, Action::DoesNotExist);
             return fail(X_STATUS_OBJECT_NAME_NOT_FOUND, Action::DoesNotExist);
@@ -424,6 +442,8 @@ namespace dao::imp
         HostInfo host;
         if (!hostPath || dao::patches::IsHiddenFile(*guestPath) || !QueryHost(*hostPath, host))
         {
+            if (hostPath && !dao::patches::IsHiddenFile(*guestPath))
+                LogMissing("NtQueryFullAttributesFile", *guestPath);
             LOGT("NtQueryFullAttributesFile '{}' -> not found", *guestPath);
             return X_STATUS_OBJECT_NAME_NOT_FOUND;
         }
