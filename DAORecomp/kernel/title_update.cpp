@@ -30,12 +30,16 @@ namespace dao::kernel
         // Title Update 7 for the German disc (media 57EF80D8): the same again, its output with
         // config/DAO_tu6.toml byte for byte the Russian disc's with its Title Update 7.
         constexpr std::string_view kGermanTu7XexpSha1 = "02EB46494C26195037BF39F49534D9ACF270A030";
+        // Title Update 7 for the French disc (media 75CBB4A7): the same again, its output with
+        // config/DAO_tu6.toml byte for byte the Russian disc's with its Title Update 7.
+        constexpr std::string_view kFrenchTu7XexpSha1 = "43FA0C7E3A78F270B6CA115CF114835F04CFEE13";
 
         int NumberOf(std::string_view sha1)
         {
             if (sha1 == kTu6XexpSha1)
                 return 6;
-            return sha1 == kTu7XexpSha1 || sha1 == kRussianTu7XexpSha1 || sha1 == kGermanTu7XexpSha1 ? 7 : 0;
+            return sha1 == kTu7XexpSha1 || sha1 == kRussianTu7XexpSha1 || sha1 == kGermanTu7XexpSha1
+                || sha1 == kFrenchTu7XexpSha1 ? 7 : 0;
         }
     }
 
