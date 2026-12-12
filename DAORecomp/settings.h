@@ -68,6 +68,11 @@ namespace dao
         // The warning that not every mod works was accepted (shown before the Mods
         // screen first opens).
         bool modsWarningSeen = false;
+        // Android: AAudio's low-latency stream instead of the shared one ([audio] low_latency).
+        // The shared stream goes through the phone's own sound processing, which on some phones
+        // (an Infinix with a MediaTek chip) makes the sound noisy; the low-latency one bypasses it
+        // but may start silent on others (a Galaxy S23 Ultra). Off by default.
+        bool audioLowLatency = false;
 
         Language language = Language::English;
 

@@ -208,6 +208,8 @@ namespace dao
         }
         s.modsWarningSeen = table["launcher"]["mods_warning_seen"].value_or(s.modsWarningSeen);
 
+        s.audioLowLatency = table["audio"]["low_latency"].value_or(s.audioLowLatency);
+
         // (Anything else, or nothing: English.)
         const std::string language = table["game"]["language"].value_or(std::string());
         for (int l = 0; l <= kMaxLanguage; ++l)
@@ -323,6 +325,11 @@ mods_warning_seen = {}
 # start.
 language = "{}"
 
+[audio]
+# Android: true plays through AAudio's low-latency stream, which bypasses the phone's own sound
+# processing (try it when the sound is noisy); false (the default) through the shared stream.
+low_latency = {}
+
 [video]
 # Internal rendering resolution multiplier (the game renders at 1280x720):
 # 1 = 720p, 2 = 1440p, 3 = 2160p (4K). Needs a GPU with tiled resources.
@@ -410,7 +417,7 @@ window_height = {}
             s.showLauncher, s.checkForUpdates,
             s.updateChannelChosen ? fmt::format("update_channel = \"{}\"", UpdateChannelName(s.updateChannel))
                                   : std::string("# update_channel = \"release\""),
-            s.modsWarningSeen, LanguageName(s.language), s.resolutionScale, UpscalerName(s.upscaler), s.sharpness,
+            s.modsWarningSeen, LanguageName(s.language), s.audioLowLatency, s.resolutionScale, UpscalerName(s.upscaler), s.sharpness,
             TemporalUpscalerName(s.temporalUpscaler), s.temporalSharpness, AntiAliasingName(s.antiAliasing),
             s.frameGeneration,
             s.vsync, LowLatencyName(s.lowLatency), s.frameRate,
